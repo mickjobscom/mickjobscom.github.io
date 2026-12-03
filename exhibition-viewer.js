@@ -3,15 +3,24 @@
   if (typeof d.showModal !== 'function') return;
   const photos = Array.from(document.querySelectorAll('[data-photo]'));
   const img = document.getElementById('photo-large');
+  const video = document.getElementById('photo-video');
   const label = document.getElementById('photo-title');
   let current = 0, origin = null, touch = null;
   function show(index) {
     current = (index + photos.length) % photos.length;
     const link = photos[current];
-    img.src = link.href;
-    img.alt = link.querySelector('img').alt;
+    const isVideo = link.dataset.kind === 'video' && video;
+    if (video) {
+      video.pause();
+      video.hidden = !isVideo;
+    }
+    img.hidden = Boolean(isVideo);
+    if (!isVideo) {
+      img.src = link.href;
+      img.alt = link.querySelector('img').alt;
+    }
     label.textContent = document.documentElement.lang === "en"
-      ? `Photo ${current + 1} of ${photos.length}`
+      ? `Frame ${current + 1} of ${photos.length}`
       : `Кадр ${current + 1} из ${photos.length}`;
   }
   photos.forEach((link, index) => link.addEventListener('click', e => {
@@ -24,16 +33,18 @@
   document.getElementById('photo-prev').onclick = () => show(current - 1);
   document.getElementById('photo-next').onclick = () => show(current + 1);
   d.addEventListener('keydown', e => {
+    if (e.target === video) return;
     if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
       e.preventDefault();
       show(current + (e.key === 'ArrowLeft' ? -1 : 1));
     }
   });
-  img.addEventListener('touchstart', e => {
+  [img, video].filter(Boolean).forEach(media => {
+  media.addEventListener('touchstart', e => {
     touch = e.touches.length === 1 ? e.touches[0] : null;
   }, {passive:true});
-  img.addEventListener('touchcancel', () => { touch = null; });
-  img.addEventListener('touchend', e => {
+  media.addEventListener('touchcancel', () => { touch = null; });
+  media.addEventListener('touchend', e => {
     const start = touch;
     touch = null;
     if (!start || e.touches.length || e.changedTouches.length !== 1) return;
@@ -41,7 +52,9 @@
     const x = end.clientX - start.clientX, y = end.clientY - start.clientY;
     if (Math.abs(x) > 45 && Math.abs(x) > 1.4 * Math.abs(y)) show(current + (x < 0 ? 1 : -1));
   }, {passive:true});
+  });
   d.addEventListener('close', () => {
+    video?.pause();
     touch = null;
     origin?.focus({preventScroll:true});
   });
