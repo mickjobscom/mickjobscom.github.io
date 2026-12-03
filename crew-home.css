@@ -35,3 +35,7 @@ main > #crew, #contact.footer { border-top:1px solid var(--line) }
   font-size:.42em; line-height:1; vertical-align:top;
   letter-spacing:0; margin-left:.16em;
 }
+
+/* Seat the mark against the capitals in the masthead and the x-height in the gallery. */
+#main-title>.signal-tm { position:relative; top:.12em; margin-left:.14em }
+#works .section-title h2>.signal-tm { position:relative; top:.74em; margin-left:.08em }
