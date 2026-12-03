@@ -6,8 +6,10 @@
   const label = document.getElementById('art-name');
   const count = document.getElementById('art-count');
   const img = document.getElementById('large');
+  const apple = document.getElementById('apple-signal');
   let current = 0, origin = null, touch = null;
   const show = index => {
+    d.classList.remove("apple-entry");
     current = (index + items.length) % items.length;
     const link = items[current];
     label.textContent = link.dataset.work;
@@ -15,12 +17,21 @@
     img.alt = link.querySelector('img').alt;
     img.src = link.href;
   };
+  const open = (index, trigger, reveal = false) => {
+    origin = trigger;
+    show(index);
+    d.classList.toggle('apple-entry', reveal);
+    d.showModal();
+  };
+  if (apple) {
+    const first = items.findIndex(a => a.dataset.work === 'Mick I');
+    apple.hidden = false;
+    apple.addEventListener('click', () => open(Math.max(first, 0), apple, true));
+  }
   items.forEach((a, i) => a.addEventListener('click', e => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
     e.preventDefault();
-    origin = a;
-    show(i);
-    d.showModal();
+    open(i, a);
   }));
   document.getElementById('art-prev').onclick = () => show(current - 1);
   document.getElementById('art-next').onclick = () => show(current + 1);
@@ -55,6 +66,7 @@
   });
   d.addEventListener('close', () => {
     touch = null;
+    d.classList.remove('apple-entry');
     if (d.returnValue !== 'inquiry') origin?.focus({preventScroll:true});
     d.returnValue = '';
   });
