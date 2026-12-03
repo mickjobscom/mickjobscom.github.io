@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://mickjobs.com/</loc></url>
-  <url><loc>https://mickjobs.com/en.html</loc></url>
-  <url><loc>https://mickjobs.com/exhibition.html</loc></url>
-  <url><loc>https://mickjobs.com/exhibition-en.html</loc></url>
-  <url><loc>https://mickjobs.com/skpcrew.html</loc></url>
-  <url><loc>https://mickjobs.com/skpcrew-en.html</loc></url>
+  <url><loc>https://mickjobs.com/en</loc></url>
+  <url><loc>https://mickjobs.com/exhibition</loc></url>
+  <url><loc>https://mickjobs.com/exhibition-en</loc></url>
+  <url><loc>https://mickjobs.com/skpcrew</loc></url>
+  <url><loc>https://mickjobs.com/skpcrew-en</loc></url>
 </urlset>
