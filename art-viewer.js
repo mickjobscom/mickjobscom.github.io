@@ -7,6 +7,8 @@
   const count = document.getElementById('art-count');
   const img = document.getElementById('large');
   const apple = document.getElementById('apple-signal');
+  const status = document.getElementById('art-status');
+  const inquiry = document.getElementById('art-inquiry');
   let current = 0, origin = null, touch = null;
   const show = index => {
     d.classList.remove("apple-entry");
@@ -16,6 +18,11 @@
     count.textContent = `${current + 1} / ${items.length}`;
     img.alt = link.querySelector('img').alt;
     img.src = link.href;
+    const available = link.dataset.available !== 'false';
+    status.textContent = link.closest('.work').querySelector('.work-status').textContent;
+    status.classList.toggle('unavailable', !available);
+    inquiry.hidden = !available;
+    if (!available && document.activeElement === inquiry) document.getElementById('art-next').focus();
   };
   const open = (index, trigger, reveal = false) => {
     origin = trigger;
@@ -59,7 +66,7 @@
     const b = d.getBoundingClientRect();
     if (e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom) d.close();
   });
-  document.getElementById('art-inquiry').addEventListener('click', () => {
+  inquiry.addEventListener('click', () => {
     d.close('inquiry');
     location.hash = 'contact';
     document.querySelector('#contact a').focus({preventScroll:true});

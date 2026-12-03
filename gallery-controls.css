@@ -12,3 +12,9 @@
 #viewer.apple-entry[open] .signal-shutter{animation:mick-reveal 1150ms cubic-bezier(.36,.03,.35,1) both}
 @keyframes mick-reveal{0%,15%{opacity:1;clip-path:inset(0 0 0 0)}100%{opacity:0;clip-path:inset(0 0 0 100%)}}
 @media(prefers-reduced-motion:reduce){#viewer.apple-entry[open] .signal-shutter{animation:none}}
+.work-status{display:inline-block;margin:.35rem 0 0;font-size:.875rem;line-height:1.35;font-weight:650}
+.work .work-status{color:#465900}
+.work .work-status.unavailable{color:#5d5a50}
+.view-foot .work-status{color:var(--acid)}
+.view-foot .work-status.unavailable{color:var(--mid)}
+.view-foot [hidden]{display:none}
