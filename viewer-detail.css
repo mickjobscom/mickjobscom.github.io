@@ -1,0 +1,26 @@
+/* Opening a viewer focuses its title, not a call to close it. */
+dialog .viewer-initial-focus:focus { outline:none }
+dialog form[method="dialog"] > button { border-color:#a6a69e }
+dialog form[method="dialog"] > button:focus-visible {
+  outline:2px solid #f5f4ed;
+  outline-offset:3px;
+}
+
+@media (min-width:1024px) and (hover:hover) and (pointer:fine) {
+  #viewer {
+    width:min(94vw,calc(clamp(560px, (92dvh - 180px) * 4 / 3, 1160px) + 30px));
+    overflow:auto;
+  }
+  /* Use the same framing as the tiles: omit the empty wall, not the painting. */
+  #viewer .art-image-stage #large {
+    aspect-ratio:4/3;
+    height:auto;
+    max-height:none;
+    object-fit:cover;
+    object-position:center 46%;
+  }
+  dialog[aria-labelledby="viewer-title"] { width:min(94vw,1250px) }
+  dialog[aria-labelledby="viewer-title"] > img {
+    height:clamp(460px,calc(92dvh - 164px),850px);
+  }
+}
