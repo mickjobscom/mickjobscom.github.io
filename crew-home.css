@@ -65,3 +65,12 @@ main > #crew, #contact.footer { border-top:1px solid var(--line) }
     scroll-margin-top:clamp(98px,30.5vw,132px);
   }
 }
+
+/* Compensate for the measured extra offset in iPhone Safari's browser view. */
+@media (max-width:640px) and (display-mode:browser) {
+  @supports (-webkit-touch-callout:none) {
+    main > #exhibition, main > #crew {
+      scroll-margin-top:calc(clamp(98px,30.5vw,132px) - 62px);
+    }
+  }
+}
