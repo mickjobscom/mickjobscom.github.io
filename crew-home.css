@@ -1,0 +1,21 @@
+/* Home section separators: one rule per transition aligned to the content. */
+main > .hero, main > #exhibition { position:relative; --gallery-edge-air:clamp(42px,4vw,56px) }
+main > .hero::after, main > #exhibition::before {
+  content:""; position:absolute; inset-inline:0; height:1px;
+  background:var(--line); pointer-events:none;
+}
+main > .hero {
+  padding-bottom:calc(var(--gallery-edge-air) + clamp(38px,5.5vw,70px));
+}
+main > .hero::after { bottom:var(--gallery-edge-air) }
+main > .hero .hero-image figcaption { border-top:0; padding-top:0; margin-top:.4rem }
+main > #exhibition { padding-top:calc(var(--gallery-edge-air) + clamp(35px,5vw,58px)) }
+main > #exhibition::before { top:var(--gallery-edge-air) }
+main > #crew, #contact.footer { border-top:1px solid var(--line) }
+/* SKPCREW on the home page */
+.crew-home{padding-block:clamp(38px,5.5vw,70px)}
+.crew-home .crew-home-credit{font-family:var(--mono);letter-spacing:.065em;margin:1.05rem 0 0}
+.crew-home-preview{margin:0;width:100%;max-width:520px;justify-self:end}
+.crew-home .crew-home-preview img{max-height:none;aspect-ratio:auto;object-fit:contain;display:block;width:100%;height:auto}
+.crew-home-preview figcaption{display:flex;justify-content:space-between;gap:.5rem;padding-top:.7rem;font: .75rem/1.35 var(--mono);color:var(--mid)}
+@media(max-width:640px){.crew-home-preview{justify-self:start}}
