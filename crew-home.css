@@ -39,3 +39,15 @@ main > #crew, #contact.footer { border-top:1px solid var(--line) }
 /* Seat the mark against the capitals in the masthead and the x-height in the gallery. */
 #main-title>.signal-tm { position:relative; top:.12em; margin-left:.14em }
 #works .section-title h2>.signal-tm { position:relative; top:.60em; margin-left:.08em }
+
+/* Keep the gallery below the first mobile screen even with browser chrome collapsed. */
+@media(max-width:640px) {
+  main > .hero {
+    --mobile-header-height:63px;
+    min-height:calc(100lvh - var(--mobile-header-height) + max(20px, env(safe-area-inset-bottom)));
+    align-content:start;
+  }
+}
+@media(max-width:400px) {
+  main > .hero { --mobile-header-height:94px }
+}
