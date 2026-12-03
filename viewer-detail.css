@@ -8,7 +8,7 @@ dialog form[method="dialog"] > button:focus-visible {
 
 @media (min-width:1024px) and (hover:hover) and (pointer:fine) {
   #viewer {
-    width:min(94vw,calc(clamp(560px, (92dvh - 180px) * 4 / 3, 1160px) + 30px));
+    width:min(94vw,calc(clamp(280px, (92dvh - 218px) * 4 / 3, 1160px) + 30px));
     overflow:auto;
   }
   /* Use the same framing as the tiles: omit the empty wall, not the painting. */
@@ -21,6 +21,18 @@ dialog form[method="dialog"] > button:focus-visible {
   }
   dialog[aria-labelledby="viewer-title"] { width:min(94vw,1250px) }
   dialog[aria-labelledby="viewer-title"] > img {
-    height:clamp(460px,calc(92dvh - 164px),850px);
+    height:clamp(220px,calc(92dvh - 200px),850px);
+  }
+}
+
+/* Give the Signal Frames image the full phone width and crop the empty wall. */
+@media (max-width:640px) and (orientation:portrait) {
+  #viewer { width:calc(100% - 20px); max-width:none; padding:9px }
+  #viewer .art-image-stage #large {
+    aspect-ratio:4/3;
+    height:auto;
+    max-height:none;
+    object-fit:cover;
+    object-position:center 46%;
   }
 }
