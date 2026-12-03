@@ -14,3 +14,10 @@
 #contact h2 {
   text-wrap: balance;
 }
+
+/* The homepage mark uses a period on the wordmark's baseline. */
+.brand[href="#top"] > span {
+  margin-left: 0;
+  font-size: inherit;
+  vertical-align: baseline;
+}
