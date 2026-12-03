@@ -3,3 +3,14 @@
 .art-pager{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;margin:.5rem 0}
 #viewer #large{max-height:58dvh;touch-action:pan-y pinch-zoom}
 @media(max-width:640px){.hero h1{font-size:clamp(2.85rem,13vw,4.9rem)}#viewer{padding:10px;width:min(94vw,720px)}#viewer #large{max-height:54dvh}.art-pager .button{min-height:44px}}
+.apple-signal:not([hidden]){display:grid;place-items:center;min-width:44px;min-height:44px;padding:0;border:0;background:transparent;color:var(--acid);border-radius:2px}
+.apple-signal:hover{color:#e8ff96;background:#d6ff3f15}
+.apple-signal svg{display:block}
+.signal-dialog{width:min(92vw,730px)}
+.signal-frame{position:relative;margin:.65rem 0 0;isolation:isolate;overflow:hidden;background:var(--black)}
+.signal-frame img{object-fit:contain;max-height:65dvh;min-height:160px}
+.signal-frame figcaption{position:relative;color:var(--mid);background:var(--black);padding:.65rem 0 0;font:.84rem var(--mono);letter-spacing:.08em}
+.signal-shutter{position:absolute;inset:0 0 1.6rem;pointer-events:none;background:repeating-linear-gradient(136deg,#121212 0 8px,#dbdbd0 8px 11px,#121212 11px 16px);opacity:0}
+.signal-dialog[open] .signal-shutter{animation:mick-reveal 1150ms cubic-bezier(.36,.03,.35,1) both}
+@keyframes mick-reveal{0%,15%{opacity:1;clip-path:inset(0 0 0 0)}100%{opacity:0;clip-path:inset(0 0 0 100%)}}
+@media(prefers-reduced-motion:reduce){.signal-dialog[open] .signal-shutter{animation:none}}

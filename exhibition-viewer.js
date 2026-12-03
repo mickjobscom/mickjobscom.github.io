@@ -4,7 +4,7 @@
   const photos = Array.from(document.querySelectorAll('[data-photo]'));
   const img = document.getElementById('photo-large');
   const label = document.getElementById('photo-title');
-  let current = 0, origin = null;
+  let current = 0, origin = null, touch = null;
   function show(index) {
     current = (index + photos.length) % photos.length;
     const link = photos[current];
@@ -29,5 +29,20 @@
       show(current + (e.key === 'ArrowLeft' ? -1 : 1));
     }
   });
-  d.addEventListener('close', () => origin?.focus({preventScroll:true}));
+  img.addEventListener('touchstart', e => {
+    touch = e.touches.length === 1 ? e.touches[0] : null;
+  }, {passive:true});
+  img.addEventListener('touchcancel', () => { touch = null; });
+  img.addEventListener('touchend', e => {
+    const start = touch;
+    touch = null;
+    if (!start || e.touches.length || e.changedTouches.length !== 1) return;
+    const end = e.changedTouches[0];
+    const x = end.clientX - start.clientX, y = end.clientY - start.clientY;
+    if (Math.abs(x) > 45 && Math.abs(x) > 1.4 * Math.abs(y)) show(current + (x < 0 ? 1 : -1));
+  }, {passive:true});
+  d.addEventListener('close', () => {
+    touch = null;
+    origin?.focus({preventScroll:true});
+  });
 })();
