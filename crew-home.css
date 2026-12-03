@@ -51,3 +51,10 @@ main > #crew, #contact.footer { border-top:1px solid var(--line) }
 @media(max-width:400px) {
   main > .hero { --mobile-header-height:94px }
 }
+
+/* Desktop deep links frame the full feature, with context above its divider. */
+@media (min-width:1024px) and (hover:hover) and (pointer:fine) {
+  main > #exhibition, main > #crew {
+    scroll-margin-top:15.5vh;
+  }
+}
