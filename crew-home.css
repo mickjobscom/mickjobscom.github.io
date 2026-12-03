@@ -58,3 +58,10 @@ main > #crew, #contact.footer { border-top:1px solid var(--line) }
     scroll-margin-top:15.5vh;
   }
 }
+
+/* Mobile links leave the preceding section in view above the selected feature. */
+@media (max-width:640px) {
+  main > #exhibition, main > #crew {
+    scroll-margin-top:clamp(98px,30.5vw,132px);
+  }
+}
