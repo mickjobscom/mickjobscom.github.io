@@ -55,6 +55,7 @@ main > #crew, #contact.footer { border-top:1px solid var(--line) }
 /* iOS WebKit can also show page content behind the floating bottom controls. */
 @supports (-webkit-touch-callout: none) {
   @media (max-width:640px) and (orientation:portrait) and (display-mode:browser) {
-    main > .hero { --mobile-bottom-buffer:76px; align-content:center }
+    main > .hero { --mobile-bottom-buffer:76px }
+    main > .hero::after { bottom:calc(var(--gallery-edge-air) + 34px) }
   }
 }
