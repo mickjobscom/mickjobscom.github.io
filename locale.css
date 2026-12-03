@@ -2,3 +2,4 @@
 .locale-switch{min-height:44px;min-width:42px;display:inline-grid;place-items:center;border:1px solid var(--line);font:.875rem var(--mono);letter-spacing:.03em}
 .locale-switch:hover{border-color:var(--acid);color:var(--acid)}
 @media(max-width:640px){.locale-bar{grid-template-columns:minmax(0,1fr) auto auto;gap:9px}.locale-bar nav{justify-self:auto;gap:10px}.locale-switch{min-width:37px}.locale-actions .contact-top{display:none}}
+#photo-dialog #photo-large{touch-action:pan-y pinch-zoom}
