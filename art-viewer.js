@@ -1,0 +1,61 @@
+(() => {
+  const d = document.getElementById('viewer');
+  if (typeof d?.showModal !== 'function') return;
+  const items = Array.from(document.querySelectorAll('[data-work]'));
+  if (!items.length) return;
+  const label = document.getElementById('art-name');
+  const count = document.getElementById('art-count');
+  const img = document.getElementById('large');
+  let current = 0, origin = null, touch = null;
+  const show = index => {
+    current = (index + items.length) % items.length;
+    const link = items[current];
+    label.textContent = link.dataset.work;
+    count.textContent = `${current + 1} / ${items.length}`;
+    img.alt = link.querySelector('img').alt;
+    img.src = link.href;
+  };
+  items.forEach((a, i) => a.addEventListener('click', e => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    e.preventDefault();
+    origin = a;
+    show(i);
+    d.showModal();
+  }));
+  document.getElementById('art-prev').onclick = () => show(current - 1);
+  document.getElementById('art-next').onclick = () => show(current + 1);
+  d.addEventListener('keydown', e => {
+    if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+      e.preventDefault();
+      show(current + (e.key === 'ArrowRight' ? 1 : -1));
+    }
+  });
+  img.addEventListener('touchstart', e => {
+    touch = e.touches.length === 1 ? e.touches[0] : null;
+  }, {passive:true});
+  img.addEventListener('touchcancel', () => { touch = null; });
+  img.addEventListener('touchend', e => {
+    const start = touch;
+    touch = null;
+    if (!start || e.touches.length || e.changedTouches.length !== 1) return;
+    const end = e.changedTouches[0];
+    const x = end.clientX - start.clientX, y = end.clientY - start.clientY;
+    if (Math.abs(x) > 45 && Math.abs(x) > 1.4 * Math.abs(y)) show(current + (x < 0 ? 1 : -1));
+  }, {passive:true});
+  d.addEventListener('click', e => {
+    if (e.target !== d) return;
+    const b = d.getBoundingClientRect();
+    if (e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom) d.close();
+  });
+  document.getElementById('art-inquiry').addEventListener('click', () => {
+    d.close('inquiry');
+    location.hash = 'contact';
+    document.querySelector('#contact a').focus({preventScroll:true});
+  });
+  d.addEventListener('close', () => {
+    touch = null;
+    if (d.returnValue !== 'inquiry') origin?.focus({preventScroll:true});
+    d.returnValue = '';
+  });
+})();

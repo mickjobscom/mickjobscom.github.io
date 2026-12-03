@@ -1,0 +1,5 @@
+.hero h1 span{font-size:.39em;margin-left:.11em}
+.art-count{margin:.15rem 0 0;color:var(--mid);font:.875rem/1.35 var(--mono)}
+.art-pager{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;margin:.5rem 0}
+#viewer #large{max-height:58dvh;touch-action:pan-y pinch-zoom}
+@media(max-width:640px){.hero h1{font-size:clamp(2.85rem,13vw,4.9rem)}#viewer{padding:10px;width:min(94vw,720px)}#viewer #large{max-height:54dvh}.art-pager .button{min-height:44px}}
