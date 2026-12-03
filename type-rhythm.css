@@ -15,9 +15,20 @@
   text-wrap: balance;
 }
 
-/* The homepage mark uses a period on the wordmark's baseline. */
-.brand[href="#top"] > span {
+/* The same wordmark on every public page. */
+.brand {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-weight: 900;
+  font-size: 1.55rem;
+  letter-spacing: -.04em;
+  color: #f5f4ed;
+}
+.brand > span {
+  color: #d6ff3f;
   margin-left: 0;
   font-size: inherit;
   vertical-align: baseline;
+}
+@media (max-width: 640px) {
+  .brand { font-size: 1.2rem; }
 }
