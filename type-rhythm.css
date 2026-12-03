@@ -1,0 +1,16 @@
+/* Avoid very short end lines while letting copy reflow at any width. */
+.lead,
+.exhibition-lead,
+.section-title > p,
+#exhibition > div > p:not(.caption):not(.eyebrow),
+#contact p,
+.catalog-note > span,
+.lede {
+  text-wrap: pretty;
+}
+.lead,
+.exhibition-lead,
+.section-title > p,
+#contact h2 {
+  text-wrap: balance;
+}
