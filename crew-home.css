@@ -28,3 +28,10 @@ main > #crew, #contact.footer { border-top:1px solid var(--line) }
   .home-cover-link:hover img{opacity:.82}
 }
 @media (prefers-reduced-motion:reduce){.home-cover-link img{transition:none}}
+
+/* Scale the trademark with each home heading, not as full-size text. */
+#main-title>.signal-tm,
+#works .section-title h2>.signal-tm {
+  font-size:.42em; line-height:1; vertical-align:top;
+  letter-spacing:0; margin-left:.16em;
+}
