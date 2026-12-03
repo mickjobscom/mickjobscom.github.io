@@ -6,23 +6,96 @@ dialog form[method="dialog"] > button:focus-visible {
   outline-offset:3px;
 }
 
+/* One desktop shell across Signal Frames, the exhibition, and SKPCREW. */
 @media (min-width:1024px) and (hover:hover) and (pointer:fine) {
-  #viewer {
-    width:min(94vw,calc(clamp(280px, (92dvh - 218px) * 4 / 3, 1160px) + 30px));
-    overflow:auto;
-  }
-  /* Use the same framing as the tiles: omit the empty wall, not the painting. */
-  #viewer .art-image-stage #large {
-    aspect-ratio:4/3;
-    height:auto;
+  dialog:is(#viewer,#photo-dialog,[aria-labelledby="viewer-title"])[open] {
+    width:min(92vw,clamp(580px,112dvh,1080px));
+    max-width:none;
+    height:min(90dvh,880px);
     max-height:none;
+    padding:14px;
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    grid-template-rows:52px minmax(0,1fr) 46px auto;
+    gap:10px;
+    overflow:auto;
+    background:#101010;
+    color:#f5f4ed;
+  }
+  dialog:is(#viewer,#photo-dialog,[aria-labelledby="viewer-title"]) > :is(.view-head,.viewer-head) {
+    grid-row:1;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    margin:0;
+    padding:0;
+  }
+  dialog .viewer-initial-focus { font-size:1.05rem; line-height:1.2 }
+
+  #viewer .art-image-stage {
+    grid-row:2;
+    display:grid;
+    place-items:center;
+    margin:0;
+    min-height:0;
+    container-type:size;
+  }
+  #viewer .art-image-stage #large {
+    width:auto;
+    max-width:100%;
+    height:100%;
+    max-height:100%;
+    aspect-ratio:4/3;
     object-fit:cover;
     object-position:center 46%;
   }
-  dialog[aria-labelledby="viewer-title"] { width:min(94vw,1250px) }
-  dialog[aria-labelledby="viewer-title"] > img {
-    height:clamp(220px,calc(92dvh - 200px),850px);
+  @supports (width:1cqh) {
+    #viewer .art-image-stage #large { width:min(100%,133.333cqh); height:auto }
   }
+  #photo-dialog > :is(#photo-large,#photo-video),
+  dialog[aria-labelledby="viewer-title"] > img {
+    grid-row:2;
+    width:100%;
+    height:100%;
+    min-height:0;
+    max-height:none;
+    margin:0;
+    object-fit:contain;
+    background:#181818;
+  }
+
+  #viewer > .art-pager, #photo-dialog > .view-foot,
+  dialog[aria-labelledby="viewer-title"] > .controls {
+    grid-row:3;
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:8px;
+    margin:0;
+    padding:0;
+  }
+  dialog:is(#viewer,#photo-dialog,[aria-labelledby="viewer-title"])
+    :is(form[method="dialog"] > button,.art-pager > button,.view-foot > button.outline,.controls > button) {
+    min-height:44px;
+    background:transparent;
+    border:1px solid #a6a69e;
+    border-radius:2px;
+    color:inherit;
+    font:700 .95rem/1.2 system-ui,sans-serif;
+    padding:8px 14px;
+  }
+  dialog:is(#viewer,#photo-dialog,[aria-labelledby="viewer-title"])
+    :is(form[method="dialog"] > button,.art-pager > button,.view-foot > button.outline,.controls > button):hover {
+    background:#ffffff19;
+  }
+  #viewer > .view-foot,
+  dialog[aria-labelledby="viewer-title"] > .viewer-caption {
+    grid-row:4;
+    margin:0;
+    padding:0;
+    min-height:44px;
+  }
+  dialog#photo-dialog[open] { grid-template-rows:52px minmax(0,1fr) 46px }
 }
 
 /* Give the Signal Frames image the full phone width and crop the empty wall. */
