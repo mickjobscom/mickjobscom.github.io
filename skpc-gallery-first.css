@@ -1,0 +1,17 @@
+/* Compact, artwork-free introduction; the first canvas belongs to the gallery. */
+.crew-intro{display:grid;grid-template-columns:1.04fr .96fr;align-items:end;gap:clamp(28px,6vw,88px);padding-block:clamp(40px,6vw,82px)}
+.crew-intro-title,.crew-intro-copy{min-width:0}
+.crew-intro h1{font-size:clamp(3.2rem,8vw,8.25rem);font-weight:950;line-height:.86;letter-spacing:-.085em;margin:.18em 0 .14em -.048em}
+.crew-intro .credits{font-size:clamp(1rem,1.65vw,1.5rem)}
+.crew-intro .pitch{margin:0 0 .52em;max-width:none;font-size:clamp(1.38rem,2.4vw,2.25rem);line-height:1.04}
+.crew-intro .lede{font-size:clamp(.94rem,1.35vw,1.05rem);line-height:1.5}
+.crew-intro + .works{padding-top:clamp(27px,4vw,52px)}
+.crew-intro + .works .works-head{padding-bottom:clamp(12px,1.7vw,22px);margin-bottom:clamp(16px,2.25vw,28px)}
+.crew-intro + .works .works-head h2{font-size:clamp(2rem,4vw,4rem)}
+@media(max-width:760px){
+  .crew-intro{grid-template-columns:minmax(0,1fr);gap:21px;padding-block:31px 30px}
+  .crew-intro h1{font-size:clamp(2.85rem,14.4vw,6.45rem)}
+  .crew-intro .pitch{font-size:clamp(1.25rem,5vw,1.65rem);text-wrap:balance}
+  .crew-intro + .works .works-head{gap:7px}
+  .crew-intro + .works .works-head p{font-size:.875rem}
+}
