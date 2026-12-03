@@ -19,3 +19,12 @@ main > #crew, #contact.footer { border-top:1px solid var(--line) }
 .crew-home .crew-home-preview img{max-height:none;aspect-ratio:auto;object-fit:contain;display:block;width:100%;height:auto}
 .crew-home-preview figcaption{display:flex;justify-content:space-between;gap:.5rem;padding-top:.7rem;font: .75rem/1.35 var(--mono);color:var(--mid)}
 @media(max-width:640px){.crew-home-preview{justify-self:start}}
+
+/* Homepage cover images lead to the same destinations as their adjacent buttons. */
+.home-cover-link{display:block}
+.home-cover-link:focus-visible{outline:2px solid var(--acid);outline-offset:4px}
+@media (hover:hover) {
+  .home-cover-link img{transition:opacity 160ms}
+  .home-cover-link:hover img{opacity:.82}
+}
+@media (prefers-reduced-motion:reduce){.home-cover-link img{transition:none}}
