@@ -1,8 +1,8 @@
 .crew-site-bar > .shared-desktop-nav,
-.crew-site-bar > .shared-desktop-actions,
-.desktop-header-label { display:none }
+.crew-site-bar > .shared-desktop-actions { display:none }
+header.bar nav a[aria-current="page"] { color:var(--acid) }
 
-@media (min-width:1024px) and (hover:hover) and (pointer:fine) {
+@media (min-width:900px) {
   header.crew-site-bar {
     width:min(calc(100% - 96px),1320px);
     min-height:77px;
@@ -13,15 +13,13 @@
     border-bottom:1px solid #393934;
     font: .875rem/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
   }
-  .crew-site-bar > .phone-original-nav, .phone-header-label { display:none }
-  .desktop-header-label { display:inline }
+  .crew-site-bar > .phone-original-nav { display:none }
   .crew-site-bar > .shared-desktop-nav {
     display:flex;
     gap:clamp(16px,3vw,44px);
     color:#b7b6ac;
     font:inherit;
   }
-  .crew-site-bar .shared-desktop-nav [aria-current] { color:inherit }
   .crew-site-bar > .shared-desktop-actions {
     display:flex;
     align-items:center;
@@ -38,6 +36,9 @@
     letter-spacing:.03em;
   }
   .crew-site-bar .shared-language:hover { border-color:#d6ff3f; color:#d6ff3f }
+}
+
+@media (min-width:761px) {
   .exhibition-lead:has(.exhibit-lead-first) { max-width:none; text-wrap:wrap }
   .exhibit-lead-first { display:block }
 }
