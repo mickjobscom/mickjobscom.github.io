@@ -44,10 +44,17 @@ main > #crew, #contact.footer { border-top:1px solid var(--line) }
 @media(max-width:640px) {
   main > .hero {
     --mobile-header-height:63px;
-    min-height:calc(100lvh - var(--mobile-header-height) + max(20px, env(safe-area-inset-bottom)));
+    min-height:calc(100lvh - var(--mobile-header-height) + max(var(--mobile-bottom-buffer, 20px), env(safe-area-inset-bottom)));
     align-content:start;
   }
 }
 @media(max-width:400px) {
   main > .hero { --mobile-header-height:94px }
+}
+
+/* iOS WebKit can also show page content behind the floating bottom controls. */
+@supports (-webkit-touch-callout: none) {
+  @media (max-width:640px) and (orientation:portrait) and (display-mode:browser) {
+    main > .hero { --mobile-bottom-buffer:76px }
+  }
 }
