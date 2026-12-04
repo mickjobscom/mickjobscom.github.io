@@ -91,6 +91,15 @@
     if (!plainClick(event)) return;
     if (brand.getAttribute('href') === '#top') {
       event.preventDefault();
+      if (window.scrollY <= 2) {
+        if (location.hash) {
+          const top = new URL(location.href);
+          top.hash = '';
+          history.replaceState(history.state, '', top);
+        }
+        location.reload();
+        return;
+      }
       scrollToTop(false);
     } else if (!lessMotion.matches) {
       event.preventDefault();
