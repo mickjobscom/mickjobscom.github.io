@@ -70,7 +70,11 @@
       }
       const alignCrew = behavior => {
         const padding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
-        const framing = Math.min(132, Math.max(98, innerWidth * .305)) + padding;
+        // iPhone Safari extends page content behind the top browser UI.
+        // Match the same inset as the already approved in-page crew link.
+        const safariInset = matchMedia('(display-mode: browser)').matches &&
+          CSS.supports('-webkit-touch-callout', 'none') ? 62 : 0;
+        const framing = Math.min(132, Math.max(98, innerWidth * .305)) + padding - safariInset;
         const relativeY = crew.getBoundingClientRect().top - (window.visualViewport?.offsetTop ?? 0);
         if (Math.abs(relativeY - framing) > 3) {
           window.scrollTo({ top: window.scrollY + relativeY - framing, behavior });
