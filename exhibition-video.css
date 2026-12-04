@@ -5,3 +5,6 @@
 #photo-video{display:block;width:100%;height:min(67dvh,950px);object-fit:contain;background:#151515;margin:.55rem 0;touch-action:pan-y pinch-zoom}
 #photo-video[hidden],#photo-large[hidden]{display:none!important}
 .photo-grid a{cursor:pointer}
+
+/* Cancel the shared 22px scroll inset for this one anchor, as on SKPCREW. */
+main.exhibition-page#top { scroll-margin-top: -22px }
