@@ -1,0 +1,35 @@
+/* Keep the accepted Signal Frames masthead, navigation, buttons and editorial copy unchanged. */
+
+/* One SKPCREW face on the cover and inside the gallery. */
+:is(#crew-title,#skpc-title) {
+  font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  font-weight:880;
+  font-kerning:normal;
+  letter-spacing:-.043em;
+}
+#skpc-title {
+  margin-inline-start:0;
+  font-size:clamp(3.2rem,7.5vw,7.75rem);
+  line-height:.9;
+}
+@media (max-width:760px) {
+  #skpc-title { font-size:clamp(2.85rem,13.2vw,6.45rem) }
+}
+
+/* Open up only the display text that currently runs tight. */
+:is(.section-title h2,.exhibition h2,.footer h2) {
+  font-kerning:normal;
+  letter-spacing:-.047em;
+}
+#crew-title { letter-spacing:-.043em }
+.exhibition-heading h1 {
+  font-kerning:normal;
+  letter-spacing:-.054em;
+}
+.works-head h2 {
+  font-kerning:normal;
+  letter-spacing:-.046em;
+}
+.crew-intro .pitch { letter-spacing:-.029em }
+.work h3 { letter-spacing:-.017em }
+.card h3 { letter-spacing:-.025em }
