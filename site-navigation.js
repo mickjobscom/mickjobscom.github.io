@@ -1,64 +1,96 @@
 (() => {
   const lessMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const mobile = matchMedia('(max-width: 640px)');
   const brand = document.querySelector('header.bar > a.brand');
+  const plainClick = event => !event.defaultPrevented && event.button === 0 &&
+    !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
+  const motion = () => lessMotion.matches ? 'instant' : 'smooth';
+  const afterPaint = fn => requestAnimationFrame(() => requestAnimationFrame(fn));
+  const openHome = (href, action) => {
+    const next = new URL(href);
+    next.searchParams.set('nav', action);
+    next.hash = '';
+    location.assign(next.href);
+  };
 
   brand?.addEventListener('click', event => {
-    if (event.defaultPrevented || event.button !== 0 || event.metaKey ||
-        event.ctrlKey || event.shiftKey || event.altKey) return;
-
-    const destination = new URL(brand.href);
-    const localTop = brand.getAttribute('href') === '#top';
-    if (!localTop && (window.scrollY <= 1 || lessMotion.matches)) return;
-
-    event.preventDefault();
-    if (localTop) {
-      if (location.hash !== '#top') history.pushState(null, '', '#top');
-      window.scrollTo({ top: 0, behavior: lessMotion.matches ? 'instant' : 'smooth' });
-      return;
-    }
-
-    // On the gallery pages keep the logo's return-to-portfolio action.
-    // Finish the scroll before swapping pages so the current view doesn't jump.
-    const started = performance.now();
-    const returnHome = () => {
-      if (window.scrollY <= 1 || performance.now() - started > 950) {
-        location.assign(destination.href);
-      } else {
-        requestAnimationFrame(returnHome);
+    if (!plainClick(event)) return;
+    if (brand.getAttribute('href') === '#top') {
+      event.preventDefault();
+      if (location.hash) {
+        const top = new URL(location.href);
+        top.hash = '';
+        history.pushState(null, '', top);
       }
-    };
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-    requestAnimationFrame(returnHome);
+      window.scrollTo({ top: 0, behavior: motion() });
+    } else if (!lessMotion.matches) {
+      event.preventDefault();
+      openHome(brand.href, 'top');
+    }
   });
 
-  // iPhone lays out a newly opened fragment with different browser chrome
-  // than an in-page click. Match the visual framing only on this arrival.
-  if (!matchMedia('(max-width: 640px)').matches ||
-      !CSS.supports('-webkit-touch-callout', 'none') ||
-      location.hash !== '#crew' || !document.referrer) return;
-  const from = new URL(document.referrer);
-  if (from.origin !== location.origin ||
-      !/^\/exhibition(?:-en)?(?:\.html)?\/?$/.test(from.pathname)) return;
+  document.querySelector('[data-mobile-crew]')?.addEventListener('click', event => {
+    if (!mobile.matches || !plainClick(event)) return;
+    event.preventDefault();
+    // Arrive without a fragment. A fragment on the initial load makes Safari
+    // pick a position before its toolbar and the new page have settled.
+    openHome(event.currentTarget.href, 'crew');
+  });
 
+  const destination = new URL(location.href);
+  const action = destination.searchParams.get('nav');
   const crew = document.querySelector('main > #crew');
-  if (!crew) return;
-  let interacted = false;
-  const stop = () => { interacted = true; };
-  window.addEventListener('pointerdown', stop, { once: true });
-  window.addEventListener('touchstart', stop, { once: true, passive: true });
-  window.addEventListener('keydown', stop, { once: true });
+  if (!crew || !['crew', 'top'].includes(action)) return;
+  destination.searchParams.delete('nav');
+  destination.hash = action === 'crew' ? '#crew' : '';
+  let interrupted = false;
+  const interrupt = () => { interrupted = true; };
+  for (const type of ['pointerdown', 'touchstart', 'wheel', 'keydown'])
+    window.addEventListener(type, interrupt, { once: true, passive: true });
 
   window.addEventListener('pageshow', event => {
-    if (event.persisted || performance.getEntriesByType('navigation')[0]?.type === 'back_forward') return;
-    requestAnimationFrame(() => requestAnimationFrame(() => {
-      if (interacted || location.hash !== '#crew') return;
-      const framing = Math.min(132, Math.max(98, innerWidth * .305)) +
-        (parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0);
-      const relativeTop = crew.getBoundingClientRect().top - (visualViewport?.offsetTop ?? 0);
-      const end = window.scrollY + relativeTop - framing;
-      if (Math.abs(relativeTop - framing) > 2) {
-        window.scrollTo({ top: end, behavior: lessMotion.matches ? 'instant' : 'smooth' });
+    if (event.persisted) return;
+    afterPaint(() => {
+      history.replaceState(history.state, '', destination);
+      if (interrupted) return;
+      if (action === 'top') {
+        if (lessMotion.matches) return;
+        // The logo still returns to the portfolio. Animate the final part
+        // inside that document, even when the previous page was at its top.
+        window.scrollTo({ top: 112, behavior: 'instant' });
+        afterPaint(() => {
+          if (!interrupted) window.scrollTo({ top: 0, behavior: motion() });
+        });
+        return;
       }
-    }));
+
+      if (!mobile.matches) {
+        crew.scrollIntoView({ behavior: motion(), block: 'start' });
+        return;
+      }
+      const alignCrew = behavior => {
+        const padding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+        const framing = Math.min(132, Math.max(98, innerWidth * .305)) + padding;
+        const relativeY = crew.getBoundingClientRect().top - (window.visualViewport?.offsetTop ?? 0);
+        if (Math.abs(relativeY - framing) > 3) {
+          window.scrollTo({ top: window.scrollY + relativeY - framing, behavior });
+        }
+      };
+      alignCrew(motion());
+      // Once the animation and Safari's toolbar resize settle, recheck once.
+      let last = null, stableAt = performance.now(), started = stableAt;
+      function settle(time) {
+        if (interrupted) return;
+        const state = [window.scrollY, crew.offsetTop, window.visualViewport?.offsetTop ?? 0,
+          window.visualViewport?.height ?? innerHeight].join(':');
+        if (state !== last) { last = state; stableAt = time; }
+        if (time - started > 1600 || (time - started > 240 && time - stableAt > 140)) {
+          alignCrew('instant');
+        } else {
+          requestAnimationFrame(settle);
+        }
+      }
+      requestAnimationFrame(settle);
+    });
   }, { once: true });
 })();

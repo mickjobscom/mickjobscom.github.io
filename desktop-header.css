@@ -1,57 +1,48 @@
-.crew-site-bar > .shared-desktop-nav,
-.crew-site-bar > .shared-desktop-actions { display:none }
-header.bar nav a[aria-current="page"] { color:var(--acid) }
-
-@media (min-width:900px) {
-  header.crew-site-bar {
-    width:min(calc(100% - 96px),1320px);
-    min-height:77px;
-    display:grid;
-    grid-template-columns:1fr auto 1fr;
-    align-items:center;
-    gap:24px;
-    border-bottom:1px solid #393934;
-    font: .875rem/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-  }
-  .crew-site-bar > .phone-original-nav { display:none }
-  .crew-site-bar > .shared-desktop-nav {
-    display:flex;
-    gap:clamp(16px,3vw,44px);
-    color:#b7b6ac;
-    font:inherit;
-  }
-  .crew-site-bar > .shared-desktop-actions {
-    display:flex;
-    align-items:center;
-    justify-content:flex-end;
-    gap:clamp(.65rem,2vw,1.4rem);
-  }
-  .crew-site-bar .shared-language {
-    min-height:44px;
-    min-width:42px;
-    display:inline-grid;
-    place-items:center;
-    border:1px solid #393934;
-    font:.875rem var(--mono);
-    letter-spacing:.03em;
-  }
-  .crew-site-bar .shared-language:hover { border-color:#d6ff3f; color:#d6ff3f }
+/* One header for the exhibition and the collaborative gallery. */
+header.edition-bar {
+  --line:#393934;
+  --acid:#d6ff3f;
+  --mono:ui-monospace,SFMono-Regular,Consolas,monospace;
+  width:min(calc(100% - 96px),1320px);
+  min-height:77px;
+  display:grid;
+  grid-template-columns:1fr auto 1fr;
+  align-items:center;
+  gap:24px;
+  border-bottom:1px solid var(--line);
+  font:.875rem/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  color:#f5f4ed;
 }
+header.edition-bar a { text-decoration:none }
+header.edition-bar a:hover { text-decoration:underline }
+header.edition-bar nav {
+  display:flex;
+  align-items:center;
+  gap:clamp(16px,3vw,44px);
+  color:#b7b6ac;
+  font:inherit;
+}
+header.edition-bar nav a:not([aria-current]) { color:inherit }
+header.edition-bar nav a[aria-current="page"] { color:var(--acid) }
+header.edition-bar .locale-switch:hover { color:var(--acid);border-color:var(--acid) }
 
+@media (max-width:850px) {
+  header.edition-bar { width:calc(100% - 48px) }
+}
+@media (max-width:640px) {
+  header.edition-bar {
+    width:calc(100% - 32px);
+    min-height:63px;
+    grid-template-columns:minmax(0,1fr) auto auto;
+    gap:9px;
+  }
+  header.edition-bar nav { justify-self:auto;gap:10px }
+}
+@media (max-width:400px) {
+  header.edition-bar { grid-template-columns:1fr auto;column-gap:12px;row-gap:0;padding-top:5px }
+  header.edition-bar nav { grid-column:1/-1;grid-row:2;justify-self:start;gap:14px;min-height:44px }
+}
 @media (min-width:761px) {
   .exhibition-lead:has(.exhibit-lead-first) { max-width:none; text-wrap:wrap }
   .exhibit-lead-first { display:block }
-}
-
-@media (max-width:899px) {
-  .crew-site-bar > .phone-original-nav {
-    gap:clamp(7px, 2.4vw, 14px);
-    font-size:clamp(.7rem, 3.05vw, .81rem);
-    white-space:nowrap;
-  }
-  .crew-site-bar > .phone-original-nav a:not(.lang) {
-    display:inline-flex;
-    align-items:center;
-    min-height:44px;
-  }
 }
