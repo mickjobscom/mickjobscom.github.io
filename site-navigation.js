@@ -21,44 +21,50 @@
     for (const type of ['touchstart', 'pointerdown', 'wheel', 'keydown', 'popstate']) {
       window.addEventListener(type, () => { run++; }, { passive: true });
     }
+    const scrollToContact = keyboard => {
+      const ticket = ++run;
+      if (location.hash !== '#contact') history.pushState(null, '', '#contact');
+
+      const scroller = document.scrollingElement || document.documentElement;
+      const target = () => {
+        const y = window.scrollY + contact.getBoundingClientRect().top;
+        const inset = (window.visualViewport?.offsetTop ?? 0) +
+          (parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0);
+        return Math.max(0, Math.min(y - inset, scroller.scrollHeight - scroller.clientHeight));
+      };
+      const finish = () => {
+        if (keyboard) {
+          contact.setAttribute('tabindex', '-1');
+          contact.focus({ preventScroll: true });
+        }
+        if (Math.abs(window.scrollY - target()) > 3) {
+          window.scrollTo({ top: target(), behavior: 'instant' });
+        }
+      };
+      if (lessMotion.matches) { finish(); return; }
+      window.scrollTo({ top: target(), behavior: 'smooth' });
+      let previous = '', stable = performance.now(), started = stable;
+      const confirmLanding = now => {
+        if (ticket !== run) return;
+        const state = [window.scrollY, target(), window.visualViewport?.height].join(':');
+        if (state !== previous) { previous = state; stable = now; }
+        if (now - started > 1600 ||
+            (now - started > 320 && now - stable > 150)) finish();
+        else requestAnimationFrame(confirmLanding);
+      };
+      requestAnimationFrame(confirmLanding);
+    };
     for (const link of document.querySelectorAll('a[href="#contact"]')) {
       link.addEventListener('click', event => {
         if (!plainClick(event)) return;
         event.preventDefault();
-        const ticket = ++run;
-        if (location.hash !== '#contact') history.pushState(null, '', '#contact');
-
-        const keyboard = event.detail === 0;
-        const scroller = document.scrollingElement || document.documentElement;
-        const target = () => {
-          const y = window.scrollY + contact.getBoundingClientRect().top;
-          const inset = (window.visualViewport?.offsetTop ?? 0) +
-            (parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0);
-          return Math.max(0, Math.min(y - inset, scroller.scrollHeight - scroller.clientHeight));
-        };
-        const finish = () => {
-          if (keyboard) {
-            contact.setAttribute('tabindex', '-1');
-            contact.focus({ preventScroll: true });
-          }
-          if (Math.abs(window.scrollY - target()) > 3) {
-            window.scrollTo({ top: target(), behavior: 'instant' });
-          }
-        };
-        if (lessMotion.matches) { finish(); return; }
-        window.scrollTo({ top: target(), behavior: 'smooth' });
-        let previous = '', stable = performance.now(), started = stable;
-        const confirmLanding = now => {
-          if (ticket !== run) return;
-          const state = [window.scrollY, target(), window.visualViewport?.height].join(':');
-          if (state !== previous) { previous = state; stable = now; }
-          if (now - started > 1600 ||
-              (now - started > 320 && now - stable > 150)) finish();
-          else requestAnimationFrame(confirmLanding);
-        };
-        requestAnimationFrame(confirmLanding);
+        scrollToContact(event.detail === 0);
       });
     }
+    document.addEventListener('site:contact', event => {
+      event.preventDefault();
+      scrollToContact(event.detail.keyboard);
+    });
   }
 
   brand?.addEventListener('click', event => {

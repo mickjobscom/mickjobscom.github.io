@@ -66,10 +66,21 @@
     const b = d.getBoundingClientRect();
     if (e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom) d.close();
   });
-  inquiry.addEventListener('click', () => {
+  inquiry.addEventListener('click', event => {
+    if (!d.open || inquiry.hidden) return;
+    const keyboard = event.detail === 0;
     d.close('inquiry');
-    location.hash = 'contact';
-    document.querySelector('#contact a').focus({preventScroll:true});
+    // Wait for the dialog and its previous focus to leave the top layer.
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      if (d.open) return;
+      if (!document.dispatchEvent(new CustomEvent('site:contact', {
+        cancelable: true, detail: { keyboard }
+      }))) return;
+      const contact = document.getElementById('contact');
+      if (!contact) return;
+      if (location.hash !== '#contact') history.pushState(null, '', '#contact');
+      contact.scrollIntoView();
+    }));
   });
   d.addEventListener('close', () => {
     touch = null;
