@@ -1,5 +1,5 @@
 /* A cache-safe fallback for pages still holding the previous masthead markup. */
-#main-title { letter-spacing:-.046em; font-kerning:normal }
+#main-title { letter-spacing:-.035em; font-kerning:normal }
 #main-title .signal-lettering,
 #main-title .signal-glyph {
   font:inherit;
