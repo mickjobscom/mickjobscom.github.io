@@ -1,0 +1,10 @@
+.locale-bar nav > a,
+.locale-bar .contact-top {
+  text-transform: uppercase;
+}
+/* Make room for the caps without reducing the menu's existing type size. */
+@media (400px < width <= 445px) {
+  body > header.locale-bar { column-gap: 6px }
+  body > header.locale-bar nav { gap: 7px }
+  body > header.locale-bar nav > a { white-space: nowrap }
+}
