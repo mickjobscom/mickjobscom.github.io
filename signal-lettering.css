@@ -1,22 +1,10 @@
-/* Pair spacing belongs to the two-line masthead, not the gallery title. */
-#main-title { letter-spacing:0 }
-
+/* A cache-safe fallback for pages still holding the previous masthead markup. */
+#main-title { letter-spacing:-.046em; font-kerning:normal }
 #main-title .signal-lettering,
 #main-title .signal-glyph {
   font:inherit;
-  letter-spacing:0;
+  letter-spacing:inherit;
   vertical-align:baseline;
   margin:0;
 }
-#main-title .signal-lettering { white-space:nowrap; }
-#main-title .signal-glyph { margin-inline-end:var(--pair,0em) }
-#main-title .signal-lettering-first > :nth-child(1) { --pair:-.022em } /* S–I */
-#main-title .signal-lettering-first > :nth-child(2) { --pair:-.012em } /* I–G */
-#main-title .signal-lettering-first > :nth-child(3) { --pair:-.025em } /* G–N */
-#main-title .signal-lettering-first > :nth-child(4) { --pair:-.045em } /* N–A */
-#main-title .signal-lettering-first > :nth-child(5) { --pair:-.038em } /* A–L */
-#main-title .signal-lettering-second > :nth-child(1) { --pair:-.025em } /* F–R */
-#main-title .signal-lettering-second > :nth-child(2) { --pair:-.035em } /* R–A */
-#main-title .signal-lettering-second > :nth-child(3) { --pair:-.034em } /* A–M */
-#main-title .signal-lettering-second > :nth-child(4) { --pair:-.006em } /* M–E */
-#main-title .signal-lettering-second > :nth-child(5) { --pair:-.025em } /* E–S */
+#main-title .signal-lettering { white-space:nowrap }
