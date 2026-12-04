@@ -67,16 +67,31 @@
     });
   }
 
+  const scrollToTop = keyboard => {
+    if (location.hash) {
+      const top = new URL(location.href);
+      top.hash = '';
+      history.pushState(null, '', top);
+    }
+    if (keyboard) {
+      const heading = document.querySelector('main h1');
+      heading?.setAttribute('tabindex', '-1');
+      heading?.focus({ preventScroll: true });
+    }
+    window.scrollTo({ top: 0, behavior: motion() });
+  };
+
+  document.querySelector('.back-to-top')?.addEventListener('click', event => {
+    if (!plainClick(event)) return;
+    event.preventDefault();
+    scrollToTop(event.detail === 0);
+  });
+
   brand?.addEventListener('click', event => {
     if (!plainClick(event)) return;
     if (brand.getAttribute('href') === '#top') {
       event.preventDefault();
-      if (location.hash) {
-        const top = new URL(location.href);
-        top.hash = '';
-        history.pushState(null, '', top);
-      }
-      window.scrollTo({ top: 0, behavior: motion() });
+      scrollToTop(false);
     } else if (!lessMotion.matches) {
       event.preventDefault();
       openHome(brand.href, 'top');
