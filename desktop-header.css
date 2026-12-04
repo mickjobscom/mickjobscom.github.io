@@ -42,3 +42,16 @@ header.bar nav a[aria-current="page"] { color:var(--acid) }
   .exhibition-lead:has(.exhibit-lead-first) { max-width:none; text-wrap:wrap }
   .exhibit-lead-first { display:block }
 }
+
+@media (max-width:899px) {
+  .crew-site-bar > .phone-original-nav {
+    gap:clamp(7px, 2.4vw, 14px);
+    font-size:clamp(.7rem, 3.05vw, .81rem);
+    white-space:nowrap;
+  }
+  .crew-site-bar > .phone-original-nav a:not(.lang) {
+    display:inline-flex;
+    align-items:center;
+    min-height:44px;
+  }
+}
