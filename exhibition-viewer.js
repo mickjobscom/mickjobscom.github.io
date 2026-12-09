@@ -28,8 +28,8 @@
       }
     }
     if (caption) {
-      const description = link.querySelector('.photo-performance-caption');
-      caption.textContent = description?.textContent || '';
+      const description = isVideo && link.id === 'performance' ? link.getAttribute('aria-label') : null;
+      caption.textContent = description || '';
       caption.hidden = !description;
     }
     img.hidden = Boolean(isVideo);
