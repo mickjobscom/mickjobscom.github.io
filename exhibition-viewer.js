@@ -20,7 +20,9 @@
         const videoLabel = link.getAttribute('aria-label');
         if (activeVideo !== link.href) {
           video.poster = link.querySelector('img').src;
-          video.src = link.href;
+          video.src = link.dataset.videoHdr && video.canPlayType('video/mp4; codecs="hvc1.2.4.L123.B0"')
+            ? link.dataset.videoHdr
+            : link.href;
           if (videoFallback) videoFallback.href = link.href;
           activeVideo = link.href;
         }
@@ -41,6 +43,11 @@
       ? `Frame ${current + 1} of ${photos.length}`
       : `Кадр ${current + 1} из ${photos.length}`;
   }
+  video?.addEventListener('error', () => {
+    const link = photos[current];
+    if (!link?.dataset.videoHdr || !video.src.endsWith('/' + link.dataset.videoHdr)) return;
+    video.src = link.href;
+  });
   photos.forEach((link, index) => link.addEventListener('click', e => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
     e.preventDefault();
