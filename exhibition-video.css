@@ -8,3 +8,10 @@
 
 /* Cancel the shared 22px scroll inset for this one anchor, as on SKPCREW. */
 main.exhibition-page#top { scroll-margin-top: -22px }
+
+/* Keep the original framing of the vertical performance poster. */
+.photo-performance-preview{position:relative;display:block}
+.photo-performance-preview>img{display:block;width:100%;aspect-ratio:3/4;object-fit:contain;background:#151515}
+.photo-performance-caption{display:block;padding-top:.45rem;color:inherit;font:inherit;font-size:.84rem;line-height:1.35}
+#photo-performance-caption{margin:0 0 .45rem}
+#photo-performance-caption[hidden]{display:none}

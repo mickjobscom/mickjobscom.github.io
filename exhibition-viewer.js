@@ -5,6 +5,9 @@
   const img = document.getElementById('photo-large');
   const video = document.getElementById('photo-video');
   const label = document.getElementById('photo-title');
+  const caption = document.getElementById('photo-performance-caption');
+  const videoFallback = video?.querySelector('a');
+  let activeVideo = null;
   let current = 0, origin = null, touch = null;
   function show(index) {
     current = (index + photos.length) % photos.length;
@@ -13,6 +16,21 @@
     if (video) {
       video.pause();
       video.hidden = !isVideo;
+      if (isVideo) {
+        const videoLabel = link.getAttribute('aria-label');
+        if (activeVideo !== link.href) {
+          video.poster = link.querySelector('img').src;
+          video.src = link.href;
+          if (videoFallback) videoFallback.href = link.href;
+          activeVideo = link.href;
+        }
+        video.setAttribute('aria-label', videoLabel || '');
+      }
+    }
+    if (caption) {
+      const description = link.querySelector('.photo-performance-caption');
+      caption.textContent = description?.textContent || '';
+      caption.hidden = !description;
     }
     img.hidden = Boolean(isVideo);
     if (!isVideo) {
